@@ -1,0 +1,21 @@
+.codebuddy/
+node_modules/
+*.log
+.DS_Store
+
+# 本地服务的数据目录：录音音频由运行时写入，不进版本库
+data/
+
+# 本地文档目录：一些文档和说明文件，不进版本库
+docs/
+
+# 参考素材目录：借鉴的一些界面和元素，不进版本库
+reference/
+
+# SQLite 的 WAL 伴生文件，数据文件
+*.db-wal
+*.db-shm
+meeting.db
+
+# 本地服务的运行时配置（「允许本机网页直接访问数据库」等开关）
+service-config.json

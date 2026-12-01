@@ -1,0 +1,62 @@
+{
+  "name": "chamber-meeting",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenChamber 会议扩展：录音、参与人确认、内容确认、会议文件使用",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=1.24.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "chamber-meeting",
+        "name": "会议",
+        "icon": "mic-line",
+        "entry": "panel/index.html"
+      },
+      "page": true,
+      "capabilities": [
+        "prompt",
+        "sessions",
+        "model",
+        "files"
+      ],
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "permissions": {
+          "exec": [
+            "ffmpeg",
+            "sox",
+            "arecord"
+          ]
+        }
+      },
+      "integration": {
+        "name": "录音转写模型密钥",
+        "description": "语音转文字所需的 API Key。转写驱动、纪要模型来源（优先复用 OpenChamber「设置 → 服务商」里配好的服务商与密钥）与提示词都在扩展面板的「后台管理 → 纪要整理设置」里选择。",
+        "token": {
+          "apiOrigin": "https://api.openai.com",
+          "scheme": "bearer"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "npm run build:panel && npm run build:service",
+    "build:panel": "esbuild src/main.ts --bundle --format=iife --platform=browser --target=es2020 --outfile=panel/main.js",
+    "build:service": "esbuild service/main.ts --bundle --format=cjs --platform=node --target=node20 --outfile=service/main.js --loader:.sql=text --loader:.docx=base64",
+    "watch": "esbuild src/main.ts --bundle --format=iife --platform=browser --target=es2020 --outfile=panel/main.js --watch",
+    "preview": "npm run build:panel && node scripts/preview.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p service/tsconfig.json"
+  },
+  "dependencies": {
+    "@openchamber/sdk": "^1.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "esbuild": "^0.25.0",
+    "typescript": "^7.0.2"
+  }
+}

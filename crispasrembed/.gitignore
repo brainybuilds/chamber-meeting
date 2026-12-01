@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+.venv-test/
+install.log
+service.log
+service.err.log

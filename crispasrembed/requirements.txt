@@ -1,0 +1,34 @@
+# crispasrembed 依赖（Mac Mini M4 上按官方 wheel 安装即可）
+#
+# 安装（国内源；off 掉 -i 就用官方 PyPI）：
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+#
+# 建议 Python 3.10 - 3.12：FunASR / torch 对新版本 Python 的支持会滞后。
+#
+# 模型权重不在这里装：首次运行由 ModelScope 自动下载（国内站点 modelscope.cn）。
+
+# ---- 模型与推理 ----
+# funasr 自带 torchaudio / librosa / kaldiio 等依赖，这里只列我们直接依赖的部分
+funasr>=1.2.6,<2
+torch>=2.4,<3
+torchaudio>=2.4,<3
+# 从 ModelScope 拉取 CAM++ 与 FSMN-VAD 权重
+modelscope>=1.20,<2
+
+# ---- HTTP 服务 ----
+fastapi>=0.115,<1
+uvicorn>=0.32,<1
+# multipart 表单解析（上传音频必需）
+python-multipart>=0.0.12
+
+# ---- 数值与音频 ----
+numpy>=1.26,<3
+# 兜底解码 flac/ogg 等；wav 由自带的 RIFF 解析处理，不依赖它
+soundfile>=0.12.1
+
+# ---- 可选（按需取消注释）----
+# 更好的重采样（48k → 16k 时音质更稳，未装则退回 scipy 或线性插值）
+# soxr>=0.4
+# scipy>=1.11
+# mp3 / m4a 等压缩格式解码：直接装系统 ffmpeg 更省事（brew install ffmpeg）
